@@ -18,7 +18,7 @@ import time
 from typing import Dict, List, Any
 
 # Backend URL from frontend .env
-BACKEND_URL = "https://emotion-guide-fix.preview.emergentagent.com/api"
+BACKEND_URL = "https://guidance-tracker-1.preview.emergentagent.com/api"
 
 # Expected emotion IDs
 EXPECTED_EMOTIONS = [
