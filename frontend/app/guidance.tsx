@@ -126,12 +126,17 @@ export default function GuidanceScreen() {
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 10000); // 10 second timeout
 
+      const apiUrl = `${EXPO_PUBLIC_BACKEND_URL}/api/guidance/${moodId}`;
+      console.log('🌐 Fetching from:', apiUrl);
+
       const response = await fetch(
-        `${EXPO_PUBLIC_BACKEND_URL}/api/guidance/${moodId}`,
+        apiUrl,
         { signal: controller.signal }
       );
       
       clearTimeout(timeoutId);
+      
+      console.log('📡 Response status:', response.status);
       
       if (!response.ok) {
         // If we have cached data and get a network error, just use cached
@@ -142,10 +147,15 @@ export default function GuidanceScreen() {
           setError('Showing saved guidance. Server temporarily unavailable.');
           return;
         }
-        throw new Error(`HTTP error! status: ${response.status}`);
+        
+        // Log the error response
+        const errorText = await response.text();
+        console.error('❌ API Error:', response.status, errorText);
+        throw new Error(`HTTP error! status: ${response.status} - ${errorText}`);
       }
       
       const data = await response.json();
+      console.log('✅ Received guidance data:', data.title || 'NO TITLE');
 
       if (!data || !data.title) {
         throw new Error('Invalid guidance data received');
