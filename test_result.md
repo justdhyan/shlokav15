@@ -276,6 +276,9 @@ frontend:
       - working: "NA"
         agent: "main"
         comment: "Implemented guidance screen with Sanskrit verse, English translation, and contextual guidance. Includes bookmark functionality stored locally with AsyncStorage. Large, readable text (18-28px) for older adults."
+      - working: "NA"
+        agent: "main"
+        comment: "INVESTIGATION COMPLETE - Added comprehensive debugging logs to guidance.tsx to help diagnose 'guidance not found' issue. Added console logging for mood_id, backend URL, API response status, and detailed error information. Improved error messages to show specific issues (404 errors now show clear message about mood not found). Backend verification confirms all 66 moods have corresponding guidance entries and all APIs are working correctly (tested via curl). The issue appears to be client-side, possibly related to cached data or navigation parameters. The new logging will help identify the exact cause when the user reproduces the issue."
 
   - task: "Bookmarks Screen - View Saved Guidance"
     implemented: true
