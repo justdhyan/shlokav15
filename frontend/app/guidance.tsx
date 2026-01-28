@@ -178,7 +178,12 @@ export default function GuidanceScreen() {
       setIsRetrying(false);
       setError(null);
     } catch (error: any) {
-      console.error('Error fetching guidance:', error);
+      console.error('❌ Error fetching guidance:', error);
+      console.error('Error details:', {
+        message: error.message,
+        name: error.name,
+        stack: error.stack?.substring(0, 200)
+      });
       
       // If we have cached data, use it and show a gentle notice
       if (guidance) {
@@ -195,10 +200,14 @@ export default function GuidanceScreen() {
         if (retryCount < 1) {
           setTimeout(() => fetchGuidance(true), 1000);
         }
+      } else if (error.message.includes('404')) {
+        // This is the key error - show what's actually wrong
+        setError(`Unable to find guidance for this mood. The guidance may have been removed or is not yet available. Please try selecting a different mood or go back.`);
+        console.error('🔴 404 Error - Mood ID not found:', moodId);
       } else if (error.message.includes('Failed to fetch') || error.message.includes('Network')) {
         setError('Please check your internet connection and try again.');
       } else {
-        setError('Having trouble loading guidance. Please try again.');
+        setError(`Having trouble loading guidance: ${error.message}`);
       }
       
       setLoading(false);
