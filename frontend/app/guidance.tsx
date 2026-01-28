@@ -81,6 +81,10 @@ export default function GuidanceScreen() {
         return;
       }
 
+      // Debug logging
+      console.log('🔍 Fetching guidance for mood_id:', moodId);
+      console.log('🔍 Backend URL:', EXPO_PUBLIC_BACKEND_URL);
+
       // Try to get from cache first
       const cacheKey = `guidance_${moodId}`;
       const cached = await AsyncStorage.getItem(cacheKey);
